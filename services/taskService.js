@@ -21,13 +21,7 @@ const tasks = [
   }
 ];
 
-exports.list = ({
-  page = 1,
-  pageSize = 10,
-  q = "",
-  done
-}) => {
-
+exports.list = ({ page = 1, pageSize = 10, q = "", done }) => {
   let result = [...tasks];
 
   if (q) {
@@ -52,7 +46,6 @@ exports.findById = (id) =>
   tasks.find((t) => t.id === id);
 
 exports.create = ({ title }) => {
-
   const task = {
     id: randomUUID(),
     title,
@@ -66,7 +59,6 @@ exports.create = ({ title }) => {
 };
 
 exports.update = (id, payload) => {
-
   const task = tasks.find(
     (item) => item.id === id
   );
@@ -85,7 +77,6 @@ exports.update = (id, payload) => {
 };
 
 exports.remove = (id) => {
-
   const index = tasks.findIndex(
     (item) => item.id === id
   );

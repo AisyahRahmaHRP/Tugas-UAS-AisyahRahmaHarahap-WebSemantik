@@ -29,13 +29,16 @@ exports.list = (req, res, next) => {
 
 exports.detail = (req, res, next) => {
   try {
+
     const task = taskService.findById(req.params.id);
 
     if (!task) {
       throw new AppError(404, "Task tidak ditemukan");
     }
 
-    res.json({ data: task });
+    res.json({
+      data: task
+    });
 
   } catch (err) {
     next(err);
@@ -119,16 +122,15 @@ exports.update = (req, res, next) => {
 exports.remove = (req, res, next) => {
   try {
 
+    console.log("DELETE BARU DIPANGGIL");
+
     const task = taskService.remove(req.params.id);
 
     if (!task) {
       throw new AppError(404, "Task tidak ditemukan");
     }
 
-    res.json({
-      message: "Task dihapus",
-      data: task
-    });
+    res.status(204).send();
 
   } catch (err) {
     next(err);
