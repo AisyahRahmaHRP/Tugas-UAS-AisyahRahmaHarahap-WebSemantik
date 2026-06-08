@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Daftar Task</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>Daftar Task</h1>
+
+    <div class="search-box">
+        <input
+            type="text"
+            id="keyword"
+            placeholder="Cari task..."
+        >
+
+        <button onclick="loadTasks()">
+            Cari
+        </button>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Task</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody id="taskTable"></tbody>
+    </table>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
